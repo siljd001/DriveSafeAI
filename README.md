@@ -2,13 +2,14 @@
   <img src="./src/assets/hero-car.jpg" alt="DriveSafeAI Hero" width="80%" style="border-radius: 12px; margin-bottom: 20px;" />
 
   <h1>🚗 DriveSafeAI</h1>
-  <p><strong>Learn to Drive Safely with AI — A 3D Educational Driving Simulator</strong></p>
+  <p><strong>Learn to Drive Safely with AI — An Educational Driving Simulator</strong></p>
 
   <h3><a href="https://drive-safe-ai-kappa.vercel.app/">🌐 Play the Simulator Live Here!</a></h3>
 
   <p>
     <a href="#-about-drivesafeai">About</a> •
     <a href="#-features">Features</a> •
+    <a href="#-community-routes-library-preview">Community Library</a> •
     <a href="#-why-it-was-made">Why it was made</a> •
     <a href="#-tech-stack">Tech Stack</a> •
     <a href="#-getting-started">Getting Started</a> •
@@ -35,10 +36,23 @@ Powered by the **Google Maps Platform** and **Three.js**, it visualizes real-wor
 
 - 🌍 **Real-World Navigation:** Uses the Google Maps Directions API to fetch accurate, real-world routes and map them to realistic 3D vehicle trajectories.
 - 🚦 **AI Autopilot:** Watch an autonomous vehicle make real-time turn-by-turn decisions, handle roundabouts, and learn how to position correctly in traffic.
-- 🗺️ **Custom Routes:** Choose any origin and destination across supported countries and let the AI navigate the journey.
+- 🗺️ **Custom Routes & Map Drawing:** Choose any origin and destination across supported countries, or use the **Interactive Drawing Tool** (pen icon) to click directly on the map and draw custom routes with precise waypoints.
+- 👥 **Community Routes Library:** Share and browse driving routes, view destination ratings and photos, comment on specific test route guides, and load them instantly in the simulator.
 - 📚 **Learn Country-Specific Rules:** Switch between **Australia, USA, UK, Japan, and Germany**. The simulator adapts to each country's unique driving side (left-hand vs right-hand traffic) and localized road rules.
 - 🎓 **Educational Feedback:** As the car drives, the simulator provides real-time safety tips (e.g., checking blind spots, yielding at roundabouts, zipper merging) synced to the exact maneuver, complete with deep links to official local driver's handbooks (DMV, UK Highway Code, StVO, etc.).
 - 📱 **Mobile Ready & Responsive HUD:** A beautiful, glassmorphic UI featuring real-time trip statistics, customizable playback speeds, and route progress.
+
+## 👥 Community Routes Library (Preview)
+
+Our brand new **Community Routes Library** lets students and driving instructors share and review challenging routes for practice.
+
+- **Discover & Share:** Instantly share routes with custom titles, origins, destinations, and regions.
+- **Google Places Integration:** Automatically pulls real-world photos and ratings of route destinations.
+- **Interactive Discussion:** Post and read comments to discuss difficult turns, complex intersections, and driving test scenarios.
+- **Instant Simulator Loading:** Load any shared community route into the simulator with a single click.
+
+> [!NOTE]
+> **Upcoming Backend Integration:** Shared routes are currently saved to your browser's local storage. We are actively working on a Supabase database integration to support authentication, user profiles, and public, cloud-saved sharing!
 
 ## 💡 Why it was made
 
@@ -57,7 +71,7 @@ Whether you are a learner driver seeking visual aids, a driving instructor, or a
 
 ## 🛠️ Tech Stack
 
-- **Frontend:** React 18, Vite, TailwindCSS, Framer Motion
+- **Frontend:** React 18, Vite, TailwindCSS, Framer Motion, React Router (v6)
 - **UI & Design:** Radix UI, shadcn/ui styles, Glassmorphism
 - **3D Rendering:** Three.js, React Three Fiber (`@react-three/fiber`), Drei (`@react-three/drei`)
 - **Mapping & Routing:** Google Maps API (WebGLOverlayView, Directions API, Places API)

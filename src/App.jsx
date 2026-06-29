@@ -65,12 +65,20 @@ const App = () => {
               DriveSafeAI
             </span>
           </div>
-          <Link
-            className="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 px-3 py-1"
-            to="/simulator"
-          >
-            Launch Simulator
-          </Link>
+          <div className="flex items-center gap-4">
+            <Link
+              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+              to="/community"
+            >
+              Community
+            </Link>
+            <Link
+              className="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 px-3 py-1"
+              to="/simulator"
+            >
+              Launch Simulator
+            </Link>
+          </div>
         </div>
       </nav>
 
@@ -113,7 +121,7 @@ const App = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.3 }}
           >
-            A 3D educational simulator that teaches road rules, traffic
+            An educational simulator that teaches road rules, traffic
             navigation, and autonomous vehicle principles across Australia, USA,
             UK, Japan, and Germany.
           </motion.p>

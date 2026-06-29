@@ -77,7 +77,7 @@ export default function Simulator() {
     }
   }, [toast]);
 
-  const handleGenerateRoute = useCallback((originData, destData, countryObj) => {
+  const handleGenerateRoute = useCallback((originData, destData, countryObj, waypoints = []) => {
     if (!mapRef.current) return;
     
     cancelSimRef.current?.();
@@ -88,8 +88,8 @@ export default function Simulator() {
 
     fetchRoute(
       mapRef.current,
-      originData.placeId ? { placeId: originData.placeId } : originData.query,
-      destData.placeId ? { placeId: destData.placeId } : destData.query,
+      originData.placeId ? { placeId: originData.placeId } : originData.location || originData.query,
+      destData.placeId ? { placeId: destData.placeId } : destData.location || destData.query,
       countryObj.code,
       (route, totalDist) => {
         drawLegs(mapRef.current, route);
@@ -135,7 +135,8 @@ export default function Simulator() {
         toast("Directions error: " + status, 8000);
         setBtnLabel("Error — check console");
         console.error("Directions failed:", status);
-      }
+      },
+      waypoints
     );
   }, [toast]);
 
@@ -251,7 +252,7 @@ export default function Simulator() {
       </Link>
       {/* Origin/Destination Selection Modal */}
       {!setupComplete && (
-        <RouteSetupPanel key={setupKey} onGenerateRoute={handleGenerateRoute} />
+        <RouteSetupPanel key={setupKey} onGenerateRoute={handleGenerateRoute} mapRef={mapRef} />
       )}
 
       {setupComplete && (

@@ -31,13 +31,15 @@ export function initMap(el) {
  * @param {string} region code (e.g. 'AU')
  * @param {(route: object, totalDist: number) => void} onSuccess
  * @param {(status: string) => void} onError
+ * @param {Array<object>} waypoints optional array of waypoints
  */
-export function fetchRoute(map, origin, destination, region, onSuccess, onError) {
+export function fetchRoute(map, origin, destination, region, onSuccess, onError, waypoints = []) {
   new google.maps.DirectionsService().route(
     {
       origin,
       destination,
       region,
+      waypoints,
       travelMode: google.maps.TravelMode.DRIVING,
       provideRouteAlternatives: true,
     },
